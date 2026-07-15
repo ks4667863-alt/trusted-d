@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - PLATINUM CARDS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: #0d0a1a; color: #e2e8f0; min-height: 100vh; }
+
+        .header {
+            background: #1a142b;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #7c3aed;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #fbbf24; }
+        .logo span { color: #ffffff; }
+        .nav-links { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+        .nav-links a { color: #94a3b8; font-size: 0.9rem; transition: 0.3s; text-decoration: none; }
+        .nav-links a:hover { color: #fbbf24; }
+
+        .confirmation-container {
+            max-width: 650px;
+            margin: 60px auto;
+            background: #1a142b;
+            padding: 50px 40px;
+            border-radius: 28px;
+            border: 1px solid #2d1b4e;
+            text-align: center;
+        }
+        .confirmation-container .icon-big { font-size: 5rem; color: #22c55e; margin-bottom: 16px; }
+        .confirmation-container h2 { color: #fbbf24; font-size: 2rem; margin-bottom: 8px; }
+        .confirmation-container .sub { color: #94a3b8; margin-bottom: 24px; }
+
+        .order-details {
+            background: #0d0a1a;
+            padding: 20px 24px;
+            border-radius: 16px;
+            text-align: left;
+            margin: 16px 0;
+            border: 1px solid #2d1b4e;
+        }
+        .order-details .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #2d1b4e;
+        }
+        .order-details .row:last-child { border-bottom: none; }
+        .order-details .row .label { color: #94a3b8; }
+        .order-details .row .value { color: #e2e8f0; font-weight: 600; }
+        .order-details .row .value.highlight { color: #fbbf24; }
+
+        .status-box {
+            background: #2d1b4e;
+            padding: 12px 20px;
+            border-radius: 12px;
+            margin: 16px 0;
+            text-align: center;
+        }
+        .status-box .status { font-size: 1.2rem; font-weight: 700; color: #f59e0b; }
+        .status-box .sub-text { color: #94a3b8; font-size: 0.85rem; margin-top: 4px; }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 12px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .whatsapp-btn:hover { background: #1da851; transform: scale(1.05); }
+
+        .btn-home {
+            background: #fbbf24;
+            color: #0d0a1a;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 12px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-home:hover { background: #a855f7; color: white; transform: scale(1.05); }
+
+        .footer {
+            background: #1a142b;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #2d1b4e;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+        .footer strong { color: #fbbf24; }
+
+        @media (max-width: 700px) {
+            .confirmation-container { padding: 30px 20px; margin: 20px 12px; }
+            .header { flex-direction: column; padding: 12px 20px; }
+            .nav-links { justify-content: center; }
+            .order-details .row { flex-direction: column; gap: 2px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">PLATINUM <span>CARDS</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="order.html">Order</a>
+            <a href="payment.html">Payment</a>
+            <a href="admin.html">Admin</a>
+        </div>
+    </header>
+
+    <div class="confirmation-container">
+        <div class="icon-big"><i class="fas fa-check-circle"></i></div>
+
+        <h2>✅ Order Placed!</h2>
+        <p class="sub">Your order has been received. Complete payment to get your card.</p>
+
+        <div class="status-box">
+            <div class="status">⏳ Pending Payment</div>
+            <div class="sub-text">Admin will verify your payment and send card details</div>
+        </div>
+
+        <div class="order-details">
+            <div class="row">
+                <span class="label">🆔 Order ID</span>
+                <span class="value highlight" id="confOrderId">#PC-2026-001</span>
+            </div>
+            <div class="row">
+                <span class="label">📦 Product</span>
+                <span class="value" id="confProduct">DIGITAL Visa Prepaid 1 Card</span>
+            </div>
+            <div class="row">
+                <span class="label">💰 Amount</span>
+                <span class="value highlight" id="confAmount">$120</span>
+            </div>
+            <div class="row">
+                <span class="label">💳 Payment Method</span>
+                <span class="value" id="confMethod">Bitcoin (BTC)</span>
+            </div>
+            <div class="row">
+                <span class="label">📧 Email</span>
+                <span class="value" id="confEmail">user@email.com</span>
+            </div>
+            <div class="row">
+                <span class="label">📬 Payment Address</span>
+                <span class="value" style="font-size:0.8rem; word-break:break-all;" id="confAddress">1EAs5LQvtTt7YEDYN996oAX7SjrBUR221g</span>
+            </div>
+            <div class="row">
+                <span class="label">📅 Order Date</span>
+                <span class="value" id="confDate">7/15/2026</span>
+            </div>
+        </div>
+
+        <p style="color: #94a3b8; font-size: 0.9rem; margin: 12px 0;">
+            <i class="fas fa-info-circle"></i>
+            <strong>Important:</strong> After sending payment, contact admin on WhatsApp with your <strong>Order ID</strong>.
+            <br>Admin will verify and send card details to your email within 60 minutes.
+        </p>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+            <a href="#" class="whatsapp-btn" id="whatsappLink">
+                <i class="fab fa-whatsapp"></i> Contact Admin on WhatsApp
+            </a>
+            <a href="index.html" class="btn-home">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <strong>PLATINUM CARDS</strong> · Premium Digital Cards · BTC / USDT Accepted
+        <br><span style="opacity:0.6;">© 2026 Platinum Cards. All Rights Reserved.</span>
+    </footer>
+
+    <script>
+        const product = localStorage.getItem('cartProduct') || 'DIGITAL Visa Prepaid 1 Card';
+        const price = localStorage.getItem('cartPrice') || '120';
+        const email = localStorage.getItem('orderEmail') || 'user@email.com';
+        const method = localStorage.getItem('paymentMethod') || 'Bitcoin (BTC)';
+        const address = localStorage.getItem('paymentAddress') || '1EAs5LQvtTt7YEDYN996oAX7SjrBUR221g';
+        const orderId = localStorage.getItem('orderId') || 'PC-' + Date.now().toString().slice(-6) + '-' + Math.floor(Math.random() * 9000 + 1000);
+
+        document.getElementById('confProduct').textContent = product;
+        document.getElementById('confAmount').textContent = '$' + price;
+        document.getElementById('confMethod').textContent = method;
+        document.getElementById('confEmail').textContent = email;
+        document.getElementById('confAddress').textContent = address;
+        document.getElementById('confOrderId').textContent = '#' + orderId;
+
+        const now = new Date();
+        document.getElementById('confDate').textContent = (now.getMonth() + 1) + '/' + now.getDate() + '/' + now.getFullYear();
+
+        // WhatsApp Link with Order ID
+        const message = 'Hello Admin, I have sent payment for Order ID: ' + orderId;
+        document.getElementById('whatsappLink').href = 'https://wa.me/923243846469?text=' + encodeURIComponent(message);
+    </script>
+
+</body>
+</html>

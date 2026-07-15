@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLATINUM CARDS - Premium Digital Cards</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: #0d0a1a; color: #e2e8f0; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; }
+
+        .header {
+            background: #1a142b;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #7c3aed;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #fbbf24; }
+        .logo span { color: #ffffff; }
+        .nav-links { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+        .nav-links a { color: #94a3b8; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: #fbbf24; }
+        .cart-icon { background: #2d1b4e; padding: 8px 14px; border-radius: 40px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; color: #fbbf24; }
+
+        .hero { padding: 40px 40px 20px; text-align: center; }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; background: linear-gradient(135deg, #fbbf24, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: #94a3b8; margin-top: 10px; font-size: 1.1rem; }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px 40px 40px; }
+        .section-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 24px; color: #fbbf24; display: flex; align-items: center; gap: 10px; }
+        .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+        .product-card {
+            background: #1a142b;
+            border-radius: 20px;
+            padding: 20px 18px 22px;
+            border: 1px solid #2d1b4e;
+            transition: 0.3s ease;
+            position: relative;
+        }
+        .product-card:hover { transform: translateY(-6px); border-color: #fbbf24; box-shadow: 0 12px 40px rgba(251, 191, 36, 0.08); }
+
+        .badge {
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 40px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+        .badge.red { background: #dc2626; color: white; }
+        .badge.blue { background: #7c3aed; color: white; }
+        .badge.purple { background: #a855f7; color: white; }
+        .badge.dark { background: #374151; color: white; }
+
+        .card-image-wrapper {
+            background: #0d0a1a;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 12px;
+            border: 1px solid #2d1b4e;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-image-wrapper img { width: 70px; height: auto; }
+        .card-image-wrapper .card-type { font-size: 0.65rem; color: #64748b; margin-top: 6px; font-weight: 600; letter-spacing: 1px; }
+
+        .product-name { font-weight: 700; font-size: 0.95rem; margin: 8px 0 4px; color: #e2e8f0; }
+        .product-vendor { font-size: 0.7rem; color: #fbbf24; font-weight: 600; }
+        .balance { font-size: 0.8rem; color: #94a3b8; margin: 6px 0 8px; }
+        .price-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+        .price-row .current { font-size: 1.4rem; font-weight: 700; color: #fbbf24; }
+        .price-row .old { font-size: 0.9rem; color: #64748b; text-decoration: line-through; }
+
+        .see-more { color: #fbbf24; font-size: 0.75rem; font-weight: 600; margin-top: 10px; display: flex; align-items: center; gap: 4px; cursor: pointer; transition: 0.3s; }
+        .see-more:hover { gap: 10px; color: #a855f7; }
+
+        .btn-buy {
+            background: #fbbf24;
+            color: #0d0a1a;
+            border: none;
+            padding: 10px 0;
+            width: 100%;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-buy:hover { background: #a855f7; color: white; transform: scale(1.02); }
+
+        .footer {
+            background: #1a142b;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #2d1b4e;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+        .footer strong { color: #fbbf24; }
+        .footer a { color: #25D366; font-weight: 600; }
+
+        .chat-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #7c3aed;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(124, 58, 237, 0.4);
+            z-index: 999;
+            transition: 0.3s;
+            border: none;
+        }
+        .chat-float:hover { transform: scale(1.1); background: #a855f7; }
+
+        @media (max-width: 1100px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 700px) {
+            .card-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; padding: 12px 20px; }
+            .nav-links { justify-content: center; }
+            .container { padding: 10px 16px; }
+            .hero h1 { font-size: 2rem; }
+            .card-image-wrapper img { width: 55px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">PLATINUM <span>CARDS</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#cards">Cards</a>
+            <a href="order.html">Order</a>
+            <a href="payment.html">Payment</a>
+            <a href="admin.html">Admin</a>
+            <a href="#" class="cart-icon"><i class="fas fa-shopping-cart"></i> Cart</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>🔥 Premium Digital Cards</h1>
+        <p>Visa & MasterCard · Instant Delivery · Secure Payment (BTC / USDT)</p>
+    </section>
+
+    <div class="container" id="cards">
+        <div class="section-title"><i class="fas fa-credit-card"></i> Our Premium Cards</div>
+        <div class="card-grid">
+
+            <div class="product-card">
+                <span class="badge red">NEW -20%</span>
+                <div class="card-image-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Visa">
+                    <div class="card-type">VISA</div>
+                </div>
+                <div class="product-name">DIGITAL Visa Prepaid 1 Card</div>
+                <div class="product-vendor"><i class="fas fa-crown"></i> PLATINUM CARDS</div>
+                <div class="balance">Total Balance - $3000</div>
+                <div class="price-row"><span class="current">$120</span><span class="old">$150</span></div>
+                <div class="see-more" onclick="seeMore('DIGITAL Visa Prepaid 1 Card')">See More <i class="fas fa-arrow-right"></i></div>
+                <button class="btn-buy" onclick="addToCart('DIGITAL Visa Prepaid 1 Card', 120, 'VISA')"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            </div>
+
+            <div class="product-card">
+                <span class="badge blue">NEW -30%</span>
+                <div class="card-image-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Visa">
+                    <div class="card-type">VISA</div>
+                </div>
+                <div class="product-name">DIGITAL Visa Prepaid 3 Cards</div>
+                <div class="product-vendor"><i class="fas fa-crown"></i> PLATINUM CARDS</div>
+                <div class="balance">Total Balance - $9000</div>
+                <div class="price-row"><span class="current">$289</span><span class="old">$360</span></div>
+                <div class="see-more" onclick="seeMore('DIGITAL Visa Prepaid 3 Cards')">See More <i class="fas fa-arrow-right"></i></div>
+                <button class="btn-buy" onclick="addToCart('DIGITAL Visa Prepaid 3 Cards', 289, 'VISA')"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            </div>
+
+            <div class="product-card">
+                <span class="badge purple">NEW -40%</span>
+                <div class="card-image-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Visa">
+                    <div class="card-type">VISA</div>
+                </div>
+                <div class="product-name">DIGITAL Visa Prepaid 5 Cards</div>
+                <div class="product-vendor"><i class="fas fa-crown"></i> PLATINUM CARDS</div>
+                <div class="balance">Total Balance - $15000</div>
+                <div class="price-row"><span class="current">$420</span><span class="old">$600</span></div>
+                <div class="see-more" onclick="seeMore('DIGITAL Visa Prepaid 5 Cards')">See More <i class="fas fa-arrow-right"></i></div>
+                <button class="btn-buy" onclick="addToCart('DIGITAL Visa Prepaid 5 Cards', 420, 'VISA')"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            </div>
+
+            <div class="product-card">
+                <span class="badge dark">NEW -40%</span>
+                <div class="card-image-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Visa">
+                    <div class="card-type">VISA</div>
+                </div>
+                <div class="product-name">DIGITAL Visa Prepaid 10 Cards</div>
+                <div class="product-vendor"><i class="fas fa-crown"></i> PLATINUM CARDS</div>
+                <div class="balance">Total Balance - $30000</div>
+                <div class="price-row"><span class="current">$720</span><span class="old">$1200</span></div>
+                <div class="see-more" onclick="seeMore('DIGITAL Visa Prepaid 10 Cards')">See More <i class="fas fa-arrow-right"></i></div>
+                <button class="btn-buy" onclick="addToCart('DIGITAL Visa Prepaid 10 Cards', 720, 'VISA')"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            </div>
+
+        </div>
+
+        <div class="section-title" style="margin-top:40px;"><i class="fab fa-cc-mastercard"></i> MasterCard Collection</div>
+        <div class="card-grid">
+
+            <div class="product-card">
+                <span class="badge red">NEW -20%</span>
+                <div class="card-image-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="MasterCard">
+                    <div class="card-type">MasterCard</div>
+                </div>
+                <div class="product-name">DIGITAL MasterCard Prepaid 1 Card</div>
+                <div class="product-vendor"><i class="fas fa-crown"></i> PLATINUM CARDS</div>
+                <div class="balance">Total Balance - $3000</div>
+                <div class="price-row"><span class="current">$120</span><span class="old">$150</span></div>
+                <div class="see-more" onclick="seeMore('DIGITAL MasterCard Prepaid 1 Card')">See More <i class="fas fa-arrow-right"></i></div>
+                <button class="btn-buy" onclick="addToCart('DIGITAL MasterCard Prepaid 1 Card', 120, 'MasterCard')"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            </div>
+
+            <div class="product-card">
+                <span class="badge blue">NEW -30%</span>
+                <div class="card-image-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="MasterCard">
+                    <div class="card-type">MasterCard</div>
+                </div>
+                <div class="product-name">DIGITAL MasterCard Prepaid 3 Cards</div>
+                <div class="product-vendor"><i class="fas fa-crown"></i> PLATINUM CARDS</div>
+                <div class="balance">Total Balance - $9000</div>
+                <div class="price-row"><span class="current">$289</span><span class="old">$360</span></div>
+                <div class="see-more" onclick="seeMore('DIGITAL MasterCard Prepaid 3 Cards')">See More <i class="fas fa-arrow-right"></i></div>
+                <button class="btn-buy" onclick="addToCart('DIGITAL MasterCard Prepaid 3 Cards', 289, 'MasterCard')"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            </div>
+
+            <div class="product-card">
+                <span class="badge purple">NEW -40%</span>
+                <div class="card-image-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="MasterCard">
+                    <div class="card-type">MasterCard</div>
+                </div>
+                <div class="product-name">DIGITAL MasterCard Prepaid 5 Cards</div>
+                <div class="product-vendor"><i class="fas fa-crown"></i> PLATINUM CARDS</div>
+                <div class="balance">Total Balance - $15000</div>
+                <div class="price-row"><span class="current">$420</span><span class="old">$600</span></div>
+                <div class="see-more" onclick="seeMore('DIGITAL MasterCard Prepaid 5 Cards')">See More <i class="fas fa-arrow-right"></i></div>
+                <button class="btn-buy" onclick="addToCart('DIGITAL MasterCard Prepaid 5 Cards', 420, 'MasterCard')"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            </div>
+
+            <div class="product-card">
+                <span class="badge dark">NEW -40%</span>
+                <div class="card-image-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="MasterCard">
+                    <div class="card-type">MasterCard</div>
+                </div>
+                <div class="product-name">DIGITAL MasterCard Prepaid 10 Cards</div>
+                <div class="product-vendor"><i class="fas fa-crown"></i> PLATINUM CARDS</div>
+                <div class="balance">Total Balance - $30000</div>
+                <div class="price-row"><span class="current">$720</span><span class="old">$1200</span></div>
+                <div class="see-more" onclick="seeMore('DIGITAL MasterCard Prepaid 10 Cards')">See More <i class="fas fa-arrow-right"></i></div>
+                <button class="btn-buy" onclick="addToCart('DIGITAL MasterCard Prepaid 10 Cards', 720, 'MasterCard')"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <strong>PLATINUM CARDS</strong> · Premium Digital Cards · Visa · MasterCard · BTC / USDT Accepted
+        <br><span style="opacity:0.6;">© 2026 Platinum Cards. All Rights Reserved.</span>
+        <br><br>
+        <a href="https://wa.me/923243846469" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp 24/7 Support</a>
+    </footer>
+
+    <button class="chat-float" onclick="window.open('https://wa.me/923243846469','_blank')">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <script>
+        function addToCart(product, price, type) {
+            localStorage.setItem('cartProduct', product);
+            localStorage.setItem('cartPrice', price);
+            localStorage.setItem('cartType', type);
+            localStorage.setItem('cartQty', 1);
+            window.location.href = 'order.html';
+        }
+
+        function seeMore(product) {
+            localStorage.setItem('seeMoreProduct', product);
+            window.location.href = 'order.html';
+        }
+    </script>
+
+</body>
+</html>

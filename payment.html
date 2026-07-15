@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - PLATINUM CARDS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: #0d0a1a; color: #e2e8f0; min-height: 100vh; }
+
+        .header {
+            background: #1a142b;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #7c3aed;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #fbbf24; }
+        .logo span { color: #ffffff; }
+        .nav-links { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+        .nav-links a { color: #94a3b8; font-size: 0.9rem; transition: 0.3s; text-decoration: none; }
+        .nav-links a:hover { color: #fbbf24; }
+
+        .payment-container {
+            max-width: 750px;
+            margin: 40px auto;
+            background: #1a142b;
+            padding: 40px;
+            border-radius: 28px;
+            border: 1px solid #2d1b4e;
+        }
+        .payment-container h2 { color: #fbbf24; font-size: 1.8rem; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; }
+        .payment-container .sub { color: #94a3b8; margin-bottom: 24px; }
+
+        .total-price {
+            background: #0d0a1a;
+            padding: 16px 24px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            border: 1px solid #2d1b4e;
+        }
+        .total-price .label { color: #cbd5e1; font-weight: 600; }
+        .total-price .amount { color: #fbbf24; font-size: 1.8rem; font-weight: 700; }
+        .total-price .btc-amount { color: #94a3b8; font-size: 0.9rem; }
+
+        .timer-section {
+            background: #0d0a1a;
+            padding: 14px 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 16px 0;
+            border: 1px solid #2d1b4e;
+        }
+        .timer-section .time {
+            font-family: 'Courier New', monospace;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            color: #22c55e;
+            font-weight: 700;
+        }
+        .timer-section .time.expired { color: #dc2626; }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .pay-method {
+            background: #0d0a1a;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .pay-method:hover { border-color: #fbbf24; transform: scale(1.02); }
+        .pay-method.selected { border-color: #fbbf24; background: #2d1b4e; box-shadow: 0 0 20px rgba(251, 191, 36, 0.1); }
+        .pay-method i { font-size: 2.8rem; color: #fbbf24; }
+        .pay-method .label { margin-top: 8px; font-weight: 600; font-size: 1rem; }
+        .pay-method .sub-label { color: #94a3b8; font-size: 0.8rem; margin-top: 2px; }
+
+        .wallet-section {
+            background: #0d0a1a;
+            padding: 20px;
+            border-radius: 16px;
+            margin: 20px 0;
+            border: 1px solid #2d1b4e;
+        }
+        .wallet-section .address-label { color: #94a3b8; font-size: 0.8rem; margin-bottom: 8px; }
+        .wallet-address {
+            background: #0d0a1a;
+            padding: 14px 18px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            word-break: break-all;
+            border: 1px solid #2d1b4e;
+        }
+        .wallet-address code { color: #fbbf24; font-size: 0.85rem; font-family: 'Courier New', monospace; }
+        .copy-btn {
+            background: #2d1b4e;
+            border: none;
+            color: #fbbf24;
+            padding: 6px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+        .copy-btn:hover { background: #fbbf24; color: #0d0a1a; }
+
+        .qr-placeholder {
+            background: #0d0a1a;
+            border: 2px dashed #2d1b4e;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin: 16px 0;
+        }
+        .qr-placeholder i { font-size: 4rem; color: #fbbf24; opacity: 0.5; }
+        .qr-placeholder p { color: #64748b; margin-top: 8px; font-size: 0.85rem; }
+
+        .order-summary {
+            background: #0d0a1a;
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 16px 0;
+            border: 1px solid #2d1b4e;
+        }
+        .order-summary .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            font-size: 0.9rem;
+        }
+        .order-summary .row .label { color: #94a3b8; }
+        .order-summary .row .value { color: #e2e8f0; }
+
+        .btn-confirm {
+            background: #fbbf24;
+            color: #0d0a1a;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 16px;
+        }
+        .btn-confirm:hover { background: #a855f7; color: white; transform: scale(1.02); }
+        .btn-confirm:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        .footer {
+            background: #1a142b;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #2d1b4e;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+        .footer strong { color: #fbbf24; }
+
+        @media (max-width: 700px) {
+            .payment-container { padding: 20px; margin: 20px 12px; }
+            .payment-methods { grid-template-columns: 1fr; }
+            .header { flex-direction: column; padding: 12px 20px; }
+            .nav-links { justify-content: center; }
+            .wallet-address { flex-direction: column; gap: 10px; align-items: stretch; }
+            .total-price { flex-direction: column; text-align: center; gap: 6px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">PLATINUM <span>CARDS</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="order.html">Order</a>
+            <a href="payment.html">Payment</a>
+            <a href="admin.html">Admin</a>
+        </div>
+    </header>
+
+    <div class="payment-container">
+        <h2><i class="fas fa-credit-card"></i> Complete Payment</h2>
+        <p class="sub">Send payment to the address below and confirm</p>
+
+        <div class="total-price">
+            <span class="label">💰 Total Amount</span>
+            <div style="text-align: right;">
+                <span class="amount" id="totalAmount">$120</span>
+                <br>
+                <span class="btc-amount" id="btcAmount">0.001838 BTC</span>
+            </div>
+        </div>
+
+        <!-- Timer -->
+        <div class="timer-section">
+            <span><i class="fas fa-clock"></i> ⏳ Time Remaining</span>
+            <span class="time" id="timerDisplay">01:00:00</span>
+        </div>
+
+        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 12px;">
+            <i class="fas fa-info-circle"></i> You have 1 hour to complete this payment.
+            <br>After payment, contact admin on WhatsApp with your <strong>Order ID</strong>.
+        </p>
+
+        <p style="color: #cbd5e1; font-weight: 600; margin-bottom: 12px;">Select Payment Method:</p>
+        <div class="payment-methods">
+
+            <div class="pay-method selected" onclick="selectMethod('BTC')" id="methodBTC">
+                <i class="fab fa-bitcoin"></i>
+                <div class="label">Bitcoin (BTC)</div>
+                <div class="sub-label">0.001838 BTC</div>
+            </div>
+
+            <div class="pay-method" onclick="selectMethod('USDT')" id="methodUSDT">
+                <i class="fas fa-coins"></i>
+                <div class="label">USDT (TRC20)</div>
+                <div class="sub-label">$120.00 USDT</div>
+            </div>
+
+        </div>
+
+        <div class="wallet-section">
+            <div class="address-label"><i class="fas fa-wallet"></i> Send payment to this address:</div>
+            <div class="wallet-address">
+                <code id="walletAddress">1EAs5LQvtTt7YEDYN996oAX7SjrBUR221g</code>
+                <button class="copy-btn" onclick="copyAddress()"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+        </div>
+
+        <div class="qr-placeholder">
+            <i class="fas fa-qrcode"></i>
+            <p>QR Code for <span id="qrLabel">Bitcoin</span> address</p>
+            <p style="font-size:0.7rem; color:#4b5563;">Scan with your wallet app</p>
+        </div>
+
+        <div class="order-summary">
+            <div class="row">
+                <span class="label">🆔 Order ID</span>
+                <span class="value" style="color:#fbbf24; font-weight:600;" id="orderId">#PC-2026-001</span>
+            </div>
+            <div class="row">
+                <span class="label">📦 Product</span>
+                <span class="value" id="orderProduct">DIGITAL Visa Prepaid 1 Card</span>
+            </div>
+            <div class="row">
+                <span class="label">📧 Email</span>
+                <span class="value" id="orderEmail">user@email.com</span>
+            </div>
+            <div class="row">
+                <span class="label">💳 Payment Method</span>
+                <span class="value" id="selectedMethod">Bitcoin (BTC)</span>
+            </div>
+            <div class="row" style="border-top: 1px solid #2d1b4e; padding-top: 8px; margin-top: 4px;">
+                <span class="label" style="font-weight:700;">Total</span>
+                <span class="value" style="color:#fbbf24; font-weight:700; font-size:1.1rem;" id="finalTotal">$120</span>
+            </div>
+        </div>
+
+        <button class="btn-confirm" onclick="confirmPayment()" id="confirmBtn">
+            <i class="fas fa-check-circle"></i> I Have Sent Payment - Confirm
+        </button>
+
+        <p style="color: #64748b; font-size: 0.75rem; margin-top: 12px; text-align: center;">
+            <i class="fas fa-shield-alt"></i> Your transaction is encrypted and secure.
+            <br>After confirmation, admin will verify and send card details to your email.
+        </p>
+    </div>
+
+    <footer class="footer">
+        <strong>PLATINUM CARDS</strong> · Premium Digital Cards · BTC / USDT Accepted
+        <br><span style="opacity:0.6;">© 2026 Platinum Cards. All Rights Reserved.</span>
+    </footer>
+
+    <script>
+        // ===== Load Data =====
+        const product = localStorage.getItem('cartProduct') || 'DIGITAL Visa Prepaid 1 Card';
+        const price = localStorage.getItem('cartPrice') || '120';
+        const email = localStorage.getItem('orderEmail') || 'user@email.com';
+        const orderId = localStorage.getItem('orderId') || 'PC-' + Date.now().toString().slice(-6) + '-' + Math.floor(Math.random() * 9000 + 1000);
+
+        document.getElementById('orderProduct').textContent = product;
+        document.getElementById('orderEmail').textContent = email;
+        document.getElementById('orderId').textContent = '#' + orderId;
+        document.getElementById('totalAmount').textContent = '$' + price;
+        document.getElementById('finalTotal').textContent = '$' + price;
+
+        const BTC_ADDRESS = '1EAs5LQvtTt7YEDYN996oAX7SjrBUR221g';
+        const USDT_ADDRESS = 'TX6Y5Zx8WqQnP3kLm9RvJc2HfGd4S7EaB1';
+
+        let selectedMethod = 'BTC';
+
+        // ===== 1 Hour Timer =====
+        let timeLeft = 3600;
+        let timerExpired = false;
+
+        function updateTimer() {
+            const hours = Math.floor(timeLeft / 3600);
+            const minutes = Math.floor((timeLeft % 3600) / 60);
+            const seconds = timeLeft % 60;
+            const timerEl = document.getElementById('timerDisplay');
+            timerEl.textContent =
+                String(hours).padStart(2, '0') + ':' +
+                String(minutes).padStart(2, '0') + ':' +
+                String(seconds).padStart(2, '0');
+
+            if (timeLeft > 0) {
+                timeLeft--;
+            } else {
+                timerEl.textContent = '⏰ EXPIRED';
+                timerEl.classList.add('expired');
+                timerExpired = true;
+                document.getElementById('confirmBtn').disabled = true;
+                document.getElementById('confirmBtn').textContent = '⏰ Time Expired - Place New Order';
+            }
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+
+        // ===== Select Method =====
+        function selectMethod(method) {
+            selectedMethod = method;
+            document.querySelectorAll('.pay-method').forEach(el => el.classList.remove('selected'));
+
+            if (method === 'BTC') {
+                document.getElementById('methodBTC').classList.add('selected');
+                document.getElementById('walletAddress').textContent = BTC_ADDRESS;
+                document.getElementById('selectedMethod').textContent = 'Bitcoin (BTC)';
+                document.getElementById('qrLabel').textContent = 'Bitcoin';
+                document.getElementById('btcAmount').textContent = '0.001838 BTC';
+            } else {
+                document.getElementById('methodUSDT').classList.add('selected');
+                document.getElementById('walletAddress').textContent = USDT_ADDRESS;
+                document.getElementById('selectedMethod').textContent = 'USDT (TRC20)';
+                document.getElementById('qrLabel').textContent = 'USDT (TRC20)';
+                document.getElementById('btcAmount').textContent = '$' + price + ' USDT';
+            }
+        }
+
+        // ===== Copy Address =====
+        function copyAddress() {
+            const address = document.getElementById('walletAddress').textContent;
+            navigator.clipboard.writeText(address).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                }, 2000);
+            }).catch(() => {
+                alert('📋 Address: ' + address + '\n\nPlease copy it manually.');
+            });
+        }
+
+        // ===== Confirm Payment =====
+        function confirmPayment() {
+            if (timerExpired) {
+                alert('⏰ Time expired! Please place a new order.');
+                window.location.href = 'order.html';
+                return;
+            }
+
+            const method = selectedMethod === 'BTC' ? 'Bitcoin (BTC)' : 'USDT (TRC20)';
+            const address = document.getElementById('walletAddress').textContent;
+
+            // Save payment details
+            localStorage.setItem('paymentMethod', method);
+            localStorage.setItem('paymentAddress', address);
+            localStorage.setItem('paymentAmount', price);
+            localStorage.setItem('paymentStatus', 'pending');
+
+            // Update order status in admin
+            let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const index = orders.findIndex(o => o.id === '#' + orderId);
+            if (index !== -1) {
+                orders[index].payment = method;
+                orders[index].status = 'Pending';
+                orders[index].address = address;
+                localStorage.setItem('orders', JSON.stringify(orders));
+            }
+
+            window.location.href = 'confirmation.html';
+        }
+    </script>
+
+</body>
+</html>
